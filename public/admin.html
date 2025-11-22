@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我的里世界 · 后台管理</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- 侧边栏与其他页面一致，但不高亮任何主要项 -->
+    <aside class="sidebar">
+      <div class="sidebar-title">我的里世界</div>
+      <nav class="nav">
+        <button class="nav-item" onclick="location.href='index.html'" type="button">
+          <span class="nav-icon-wrap"><img src="assets/icon-square.png" alt="广场" /></span>
+        </button>
+        <button class="nav-item" onclick="location.href='notes.html'" type="button">
+          <span class="nav-icon-wrap"><img src="assets/icon-note.png" alt="小纸条" /></span>
+        </button>
+        <button class="nav-item" onclick="location.href='index.html'" type="button">
+          <span class="nav-icon-wrap"><img src="assets/icon-message.png" alt="通讯" /></span>
+        </button>
+        <button class="nav-item" onclick="location.href='index.html'" type="button">
+          <span class="nav-icon-wrap"><img src="assets/icon-login.png" alt="登陆" /></span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- 内容区 -->
+    <main class="main-scroll">
+      <section class="content-area admin-page">
+        <div class="admin-section">
+          <h2>首页头图</h2>
+          <div class="admin-head-preview" id="admin-head-preview">
+            <!-- 头图预览 -->
+          </div>
+          <input type="file" accept="image/*" id="head-file" class="admin-file-input" />
+          <button class="btn primary" id="btn-upload-head">上传头图</button>
+        </div>
+        <div class="admin-section">
+          <h2>首页示意图</h2>
+          <div class="admin-samples" id="admin-samples">
+            <!-- 示意图列表 -->
+          </div>
+          <input type="file" accept="image/*" multiple id="sample-files" class="admin-file-input" />
+          <button class="btn primary" id="btn-upload-samples">上传示意图</button>
+        </div>
+
+        <!-- 图片生成引擎配置 -->
+        <div class="admin-section">
+          <h2>图片生成引擎</h2>
+          <div class="admin-engine-config">
+            <label for="image-engine-select">选择引擎：</label>
+            <select id="image-engine-select">
+              <option value="local">本机 ComfyUI</option>
+              <option value="liblib">Liblib 远程</option>
+            </select>
+            <label for="image-engine-config">配置（JSON）：</label>
+            <textarea id="image-engine-config" rows="6" placeholder="例如：{\n  &quot;api_base&quot;: &quot;https://api.liblibai.com&quot;,\n  &quot;ak&quot;: &quot;你的AK&quot;,\n  &quot;sk&quot;: &quot;你的SK&quot;,\n  &quot;templateUuid&quot;: &quot;模板ID&quot;,\n  &quot;prompt&quot;: &quot;提示词&quot;\n}"></textarea>
+            <button class="btn primary" id="btn-save-image-engine">保存图片引擎配置</button>
+          </div>
+        </div>
+
+        <!-- 文案生成引擎配置 -->
+        <div class="admin-section">
+          <h2>文案生成引擎</h2>
+          <div class="admin-engine-config">
+            <label for="text-engine-select">选择引擎：</label>
+            <select id="text-engine-select">
+              <option value="stub">内置示例（随机文案）</option>
+              <option value="script">本机脚本</option>
+              <option value="http">HTTP 接口</option>
+            </select>
+            <label for="text-engine-config">配置（JSON）：</label>
+            <textarea id="text-engine-config" rows="6" placeholder="例如：{\n  &quot;command&quot;: [&quot;python&quot;, &quot;scripts/gen_caption.py&quot;, &quot;--image&quot;, \"{{IMAGE_PATH}}\"],\n  &quot;url&quot;: &quot;https://api.example.com/generate&quot;\n}"></textarea>
+            <button class="btn primary" id="btn-save-text-engine">保存文案引擎配置</button>
+          </div>
+        </div>
+
+        <!-- 登录保护配置 -->
+        <div class="admin-section">
+          <h2>登录保护</h2>
+          <label><input type="checkbox" id="login-protected-checkbox" /> 强制登陆后才能访问</label>
+          <button class="btn primary" id="btn-save-login-protected">保存登录保护设置</button>
+        </div>
+
+        <!-- 全局小纸条配置 -->
+        <div class="admin-section">
+          <h2>全局小纸条</h2>
+          <div id="global-notes-list" class="admin-notes-list">
+            <!-- 运营小纸条列表将由脚本填充 -->
+          </div>
+          <h3>编辑/新增小纸条</h3>
+          <input type="hidden" id="note-id" value="" />
+          <div class="admin-note-form">
+            <label>日期：<input type="date" id="note-date" /></label>
+            <label>排序：<input type="number" id="note-order" value="0" /></label>
+            <label>文字：<textarea id="note-text" rows="3"></textarea></label>
+            <label>图片：<input type="file" id="note-image-file" accept="image/*" /></label>
+            <input type="hidden" id="note-image-url" />
+            <button class="btn primary" id="btn-upload-note-image">上传图片</button>
+            <button class="btn primary" id="btn-save-note">保存小纸条</button>
+            <button class="btn plain" id="btn-cancel-note" style="display:none;">取消</button>
+          </div>
+        </div>
+
+        <!-- 数据统计 -->
+        <div class="admin-section">
+          <h2>数据统计</h2>
+          <div id="stats-summary" class="admin-stats-summary">
+            <!-- 汇总指标将由脚本填充 -->
+          </div>
+          <table id="stats-table" class="admin-stats-table">
+            <thead>
+              <tr><th>日期</th><th>登录用户数</th><th>出图任务数</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

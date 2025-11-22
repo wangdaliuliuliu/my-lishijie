@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我的里世界 · 广场</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- 左侧固定导航 -->
+    <aside class="sidebar">
+      <div class="sidebar-title">我的里世界</div>
+      <nav class="nav">
+        <button class="nav-item active" onclick="location.href='index.html'" type="button">
+          <span class="nav-icon-wrap">
+            <img src="assets/icon-square.png" alt="广场" />
+          </span>
+        </button>
+        <button class="nav-item" onclick="location.href='notes.html'" type="button">
+          <span class="nav-icon-wrap">
+            <img src="assets/icon-note.png" alt="小纸条" />
+          </span>
+        </button>
+        <button class="nav-item" type="button" onclick="location.href='index.html'">
+          <span class="nav-icon-wrap">
+            <img src="assets/icon-message.png" alt="通讯" />
+          </span>
+        </button>
+        <button class="nav-item" type="button" onclick="location.href='index.html'">
+          <span class="nav-icon-wrap">
+            <img src="assets/icon-login.png" alt="登陆" />
+          </span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- 右侧滚动内容 -->
+    <main class="main-scroll">
+      <section class="content-area">
+        <!-- 头图区 -->
+        <div class="hero">
+          <div class="hero-inner">
+            <div class="hero-bg" id="hero-bg"></div>
+            <button id="btn-receive" class="hero-btn">接收今天的小纸条 +</button>
+          </div>
+        </div>
+        <!-- 示例图网格 -->
+        <section class="gallery">
+          <div class="gallery-grid" id="gallery-grid">
+            <!-- 动态加载 -->
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- 上传弹窗 -->
+    <div class="modal-backdrop" id="upload-modal">
+      <div class="modal">
+        <div class="modal-header">上传今日小纸条素材</div>
+        <div class="modal-body">
+          <div class="upload-list" id="upload-list">
+            <label class="upload-slot">
+              <input type="file" accept="image/*" multiple id="file-input" hidden />
+              <span class="upload-plus">+</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn plain" id="btn-cancel">退出</button>
+          <button class="btn primary" id="btn-send">发送</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 图片预览弹窗 -->
+    <div class="modal-backdrop" id="preview-modal">
+      <div class="preview-modal-inner">
+        <button class="preview-close" id="preview-close">×</button>
+        <img src="" alt="预览" id="preview-image" />
+      </div>
+    </div>
+
+    <script src="js/index.js"></script>
+  </body>
+</html>

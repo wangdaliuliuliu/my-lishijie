@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我的里世界 · 登录</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- 与首页一致的左侧导航栏 -->
+    <aside class="sidebar">
+      <div class="sidebar-title">我的里世界</div>
+      <nav class="nav">
+        <button class="nav-item" onclick="location.href='index.html'" type="button">
+          <span class="nav-icon-wrap">
+            <img src="assets/icon-square.png" alt="广场" />
+          </span>
+        </button>
+        <button class="nav-item" onclick="location.href='notes.html'" type="button">
+          <span class="nav-icon-wrap">
+            <img src="assets/icon-note.png" alt="小纸条" />
+          </span>
+        </button>
+        <button class="nav-item" type="button" onclick="location.href='index.html'">
+          <span class="nav-icon-wrap">
+            <img src="assets/icon-message.png" alt="通讯" />
+          </span>
+        </button>
+        <button class="nav-item active" type="button" onclick="location.href='login.html'">
+          <span class="nav-icon-wrap">
+            <img src="assets/icon-login.png" alt="登陆" />
+          </span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- 登录表单区域 -->
+    <main class="main-scroll">
+      <section class="content-area login-page">
+        <div class="login-card">
+          <h2>手机号登录</h2>
+          <div class="login-field">
+            <label for="phone-input">手机号</label>
+            <input id="phone-input" type="tel" placeholder="请输入手机号" />
+          </div>
+          <div class="login-field code-field">
+            <label for="code-input">验证码</label>
+            <input id="code-input" type="text" placeholder="请输入验证码" />
+            <button id="btn-send-code" class="btn secondary">发送验证码</button>
+          </div>
+          <div class="login-actions">
+            <button id="btn-login" class="btn primary">登录</button>
+          </div>
+          <p id="login-message" class="login-message"></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/login.js"></script>
+  </body>
+</html>

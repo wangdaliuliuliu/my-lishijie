@@ -1,0 +1,28 @@
+打开命令行（Win + R → cmd）
+
+进入项目目录：
+
+cd /d D:\我的里世界-正式版\my-lishijie-node
+
+
+启动服务：
+
+npm start
+
+
+或者：
+
+start.bat   （也可以）
+
+
+浏览器访问：
+
+广场：http://localhost:3000/index.html
+
+小纸条：http://localhost:3000/notes.html
+
+后台：http://localhost:3000/admin.html
+
+本地阶段图片上传会保存在 uploads 文件夹，任务状态为“接收中”；示例任务的完成数据已预置在数据库中供演示。
+
+未来上线时，替换文件存储位置为云存储、调整工作流为调用外部 API 即可。

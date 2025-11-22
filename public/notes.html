@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我的里世界 · 小纸条</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- 左侧固定导航 -->
+    <aside class="sidebar">
+      <div class="sidebar-title">我的里世界</div>
+      <nav class="nav">
+        <button class="nav-item" onclick="location.href='index.html'" type="button">
+          <span class="nav-icon-wrap">
+            <img src="assets/icon-square.png" alt="广场" />
+          </span>
+        </button>
+        <button class="nav-item active" onclick="location.href='notes.html'" type="button">
+          <span class="nav-icon-wrap">
+            <img src="assets/icon-note.png" alt="小纸条" />
+          </span>
+        </button>
+        <button class="nav-item" type="button" onclick="location.href='index.html'">
+          <span class="nav-icon-wrap">
+            <img src="assets/icon-message.png" alt="通讯" />
+          </span>
+        </button>
+        <button class="nav-item" type="button" onclick="location.href='index.html'">
+          <span class="nav-icon-wrap">
+            <img src="assets/icon-login.png" alt="登陆" />
+          </span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- 右侧滚动内容 -->
+    <main class="main-scroll">
+      <section class="content-area notes-page">
+        <div id="notes-container"></div>
+      </section>
+    </main>
+
+    <!-- 大号纸条弹窗 -->
+    <div class="modal-backdrop" id="note-modal">
+      <div class="note-modal">
+        <button class="preview-close" id="note-modal-close">×</button>
+        <div class="paper-card-large" id="paper-card">
+          <div class="paper-inner">
+            <div class="paper-face paper-front">
+              <div class="paper-front-text" id="paper-front-text"></div>
+            </div>
+            <div class="paper-face paper-back">
+              <img id="paper-back-image" alt="小纸条图片" />
+            </div>
+          </div>
+        </div>
+        <button class="btn primary flip-btn" id="btn-flip">翻纸条</button>
+      </div>
+    </div>
+
+    <script src="js/notes.js"></script>
+  </body>
+</html>
